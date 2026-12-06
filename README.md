@@ -12,7 +12,7 @@
 | **Source of truth** | [spec.md](spec.md) |
 | **Indexer** | dogex `/api/at/*` (specified; ship against this document) |
 | **Product** | [doginals.lol/handles](https://doginals.lol/handles) |
-| **Wallet** | Dig — recipient `@jon` resolves this inscription, not a Ð𝕏 bind |
+| **Wallet** | Wow — recipient `@jon` resolves this inscription, not a Ð𝕏 bind |
 | **Public copy** | <https://github.com/jonheaven/at> |
 
 ### Why this is not DNS and not Ð𝕏

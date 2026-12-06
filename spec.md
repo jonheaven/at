@@ -2,7 +2,7 @@
 
 **Version:** v1.2 — v1.1 handles unchanged  
 **Ordering:** commit-first — the DNS §5.7 key, no activation height  
-**Status:** Normative. dogex, doginals.lol, and Dig implement this document; they do not define it. A change may add characters or clarify. It MUST NOT turn a confirmed v1.1 register into a missed claim, or a missed claim into the winner. v1.2 only admits handles v1.1 rejected. Every v1.1 canonical handle is still that same string.  
+**Status:** Normative. dogex, doginals.lol, and Wow implement this document; they do not define it. A change may add characters or clarify. It MUST NOT turn a confirmed v1.1 register into a missed claim, or a missed claim into the winner. v1.2 only admits handles v1.1 rejected. Every v1.1 canonical handle is still that same string.  
 **Last Updated:** 2026-11-25  
 **Chain:** Dogecoin  
 **Protocol Marker:** plain `@` + localpart (preferred) · JSON `"p": "at"` — and nothing else  
@@ -367,7 +367,7 @@ For each handle:
 
 `/names` stays DNS. A query with a dot is a domain. A handle is not a `.doge` search hit.
 
-**Dig** shows held handles next to `.doge` names once `/api/at/resolve` has history. Until that replay, a wallet that already pays a Ð𝕏 bind keeps calling that destination the X bind.
+**Wow** shows held handles next to `.doge` names once `/api/at/resolve` has history. Until that replay, a wallet that already pays a Ð𝕏 bind keeps calling that destination the X bind.
 
 A marketplace lists the register inscription the way it lists any Doginal. It MUST show the canonical handle from this index. A missed-claim inscription MUST be labeled as a duplicate, not as the handle. There is no separate handle order type.
 

@@ -51,4 +51,4 @@ Keep a separate column family from `dns_namespace` and from the Ð𝕏 bind inde
 4b. When the register output moves to a different owner, reset every record. A move to the same address keeps them (spec §5.3).
 5. Serve `/api/at/status`, `/list`, `/recent`, `/stats`, `/name/:handle`, `/name/:handle/claims`, `/name/:handle/history`, `/address/:address`, `/primary/:address`, `/resolve/:handle`. `resolve` returns `payTo: null` for a burned handle.
 
-Product: [doginals.lol/handles](https://doginals.lol/handles). Dig keeps paying a Ð𝕏 bind as an X bind until `/api/at` has history.
+Product: [doginals.lol/handles](https://doginals.lol/handles). Wow keeps paying a Ð𝕏 bind as an X bind until `/api/at` has history.
