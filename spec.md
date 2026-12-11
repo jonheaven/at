@@ -1,9 +1,9 @@
 # @ — Dogecoin Handles
 
-**Version:** v1.2 — v1.1 handles unchanged  
+**Version:** v1.3 — v1.1 handles unchanged  
 **Ordering:** commit-first — the DNS §5.7 key, no activation height  
-**Status:** Normative. dogex, doginals.lol, and Wow implement this document; they do not define it. A change may add characters or clarify. It MUST NOT turn a confirmed v1.1 register into a missed claim, or a missed claim into the winner. v1.2 only admits handles v1.1 rejected. Every v1.1 canonical handle is still that same string.  
-**Last Updated:** 2026-11-25  
+**Status:** Normative. dogex, doginals.lol, and Wow implement this document; they do not define it. A change may add characters, clarify, or remove only what a later version added. It MUST NOT turn a confirmed v1.1 register into a missed claim, or a missed claim into the winner. v1.2 only admitted handles v1.1 rejected. v1.3 rejects some of those v1.2-only handles (§6 items 6 to 8) and nothing v1.1 accepted. Every v1.1 canonical handle is still that same string.  
+**Last Updated:** 2026-12-11  
 **Chain:** Dogecoin  
 **Protocol Marker:** plain `@` + localpart (preferred) · JSON `"p": "at"` — and nothing else  
 **Public copy:** <https://github.com/jonheaven/at>
@@ -60,7 +60,7 @@ No address is assigned a handle by this document. There is no reserved list and 
 
 ## 2. Status and Scope
 
-- **Status:** v1.2, normative (v1.1 handles unchanged — see the header)
+- **Status:** v1.3, normative (v1.1 handles unchanged — see the header)
 - **In scope:** Handle grammar, exact plain-text register, JSON register / config / primary, FCFS, transfer-by-output, indexer API, wallet resolution against Ð𝕏
 - **Out of scope:** ICANN, trademark, yearly rent, proving you control an X or Nostr account, OP_RETURN handles, a new marketplace wire
 - **Compatibility:** DNS, Ð𝕏, and ÐN05 keep their bytes unchanged. An indexer that implements this spec MUST NOT write those protocols’ rows from an `@` body, and MUST NOT write an @ row from their bodies.
@@ -245,17 +245,27 @@ Indexers MUST:
    - Two regional indicators (U+1F1E6 through U+1F1FF), a flag. A lone indicator rejects the handle.
    - One Extended_Pictographic scalar from Unicode 18.0.0 `emoji-data.txt` (that property only). Not a regional indicator and not a skin-tone modifier.
    - That emoji plus one skin-tone modifier (U+1F3FB through U+1F3FF), when the emoji is an `Emoji_Modifier_Base` in the same file. The pair is one character. `@👍`, `@👍🏻`, and `@👍🏽` are different handles. A modifier on an emoji that does not take one, or a modifier alone, rejects the handle.
-   - One ZWJ sequence of those scalars, joined by U+200D. Each piece that takes a skin tone may include one. The whole picture is one character. `@👨‍💻` is not `@👨` or `@💻`. `@👨🏻‍💻` is not `@👨‍💻`. The pirate flag is not `@🏴` or `@☠`. A ZWJ that does not sit between two of those scalars rejects the handle.
+   - One ZWJ sequence that Unicode 18.0 lists as `RGI_Emoji_ZWJ_Sequence` (`emoji-zwj-sequences.txt`, variation selectors removed; the list ships as `data/rgi-zwj-18.0.txt`). The whole picture is one character. `@👨‍💻` is not `@👨` or `@💻`. `@👨🏻‍💻` is not `@👨‍💻`. The pirate flag is not `@🏴` or `@☠`. A ZWJ between two emoji that the list does not join (`🐕‍🍕`) rejects the handle. It would draw as two pictures on some screens and one on others, and the list is how every screen agrees.
    - One keycap: `0-9`, `#`, or `*`, plus U+20E3. `@0⃣` is one character and is not `@0`.
-   - One tag sequence: U+1F3F4, then tag characters U+E0020 through U+E007E, then U+E007F. `@🏴󠁧󠁢󠁷󠁬󠁳󠁿` is one character and is not `@🏴`. A tag character anywhere else rejects the handle.
+   - One tag sequence that Unicode 18.0 lists as `RGI_Emoji_Tag_Sequence` (England, Scotland, Wales; `data/rgi-tag-18.0.txt`). `@🏴󠁧󠁢󠁷󠁬󠁳󠁿` is one character and is not `@🏴`. Any other tag sequence, and a tag character anywhere else, rejects the handle.
    - One currency sign (general category `Sc`), including `$` and `₿`.
-   - One letter, from any script, in any order. `@Ðoge` is not `@doge`. `@犬jon`, `@jo犬n`, and `@jon犬` are handles. `@jonかぼす` is a handle.
-   - One non-ASCII number (general category `N`). It is not folded onto `0-9`. `@١٩٩` and `@199` are different handles. `@1٩` is a handle.
-5. The localpart is 1 to 15 of those characters, mixed however the owner writes them. `@jon🐕` is 4. `@jon🇺🇸` is 4. `@jon👨‍💻` is 4. `@👨‍💻`, `@👍🏽`, `@0⃣`, and `@🏴󠁧󠁢󠁷󠁬󠁳󠁿` are 1. The pirate flag is 1. `@かぼす` is 3. Fifteen `🐕` is valid. Sixteen is not.
+   - One letter (general category `L`), from a script that item 7 allows. `@Ðoge` is not `@doge`. `@犬jon`, `@jo犬n`, and `@jon犬` are handles. `@jonかぼす` is a handle.
+   - One non-ASCII number (general category `N`). It is not folded onto `0-9`. `@١٩٩` and `@199` are different handles. A number from another script cannot sit beside letters of a different script (item 7), so `@jon١٩٩` is not a handle.
+5. The localpart is 1 to 15 of those characters, mixed however the owner writes them, within the script rule in item 7. `@jon🐕` is 4. `@jon🇺🇸` is 4. `@jon👨‍💻` is 4. `@👨‍💻`, `@👍🏽`, `@0⃣`, and `@🏴󠁧󠁢󠁷󠁬󠁳󠁿` are 1. The pirate flag is 1. `@かぼす` is 3. Fifteen `🐕` is valid. Sixteen is not.
 6. Reject, and do not index even as an extension:
    - a dot, a hyphen, a second `@`, whitespace, controls, and bidi and other invisible format characters
    - a ZWJ, skin-tone modifier, keycap mark, or tag character that is not inside one of the pictures above
+   - a character with the Unicode `Default_Ignorable_Code_Point` property, apart from U+FE0E and U+FE0F (stripped in item 3) and the ZWJ and tag characters inside the pictures above. This is the Hangul fillers (U+115F, U+1160, U+3164, U+FFA0), the soft hyphen, the word joiner, and every other character that draws nothing. They are letters by category and would let `@jon` plus an invisible character pass as a second `@jon`.
+   - an unassigned, private-use, surrogate, or noncharacter code point (Unicode 18.0)
    - a combining mark. Use the precomposed character (`ぼ`, not `ほ` plus a dakuten). The two spellings are not two handles for one letter.
+7. **One script per handle, with the East Asian exception.** Look up each letter and each non-ASCII number in Unicode 18.0 `ScriptExtensions.txt`. The ASCII letters `a-z` are Latin. Ignore a character whose scripts are only Common or Inherited: `0-9`, `_`, emoji, currency signs, and the characters of the pictures above. Every remaining character MUST belong to one script set from this list:
+   - a single script, any one (`@かぼす`, `@дима`, `@김치`, `@Ðoge`, `@jon`)
+   - Latin, Han, Hiragana and Katakana together (`@jo犬n`, `@犬かぼす`, `@東京tower`)
+   - Latin, Han and Bopomofo together
+   - Latin, Han and Hangul together (`@김jon`, `@漢字김치`)
+
+   A character belongs to a set when any script in its script extensions is in the set (`ー` belongs to Hiragana and Katakana both). A handle that mixes Latin with Cyrillic, Greek, Armenian, or any other script outside its set is not a handle: `@jоn` with a Cyrillic `о`, `@dоge`, `@ΝASA`. This is the Unicode security profile “Highly Restrictive” (UTS #39), and it is the same homoglyph control DNS applies to a name. It rejects only what v1.2 added: v1.1 handles are ASCII, emoji and flags, which this item never touches.
+8. **A whole-script lookalike is a handle and carries a label.** `@оре` written entirely in Cyrillic passes item 7, because it is one script, and it is a different handle from `@ope`. Indexers MUST report `confusable: true` on a handle that has at least one non-ASCII letter and whose letters are all either ASCII letters or entries of the DNS lookalike table (DNS §6, one script per part). Digits, underscore, emoji and currency signs are not letters here, so adding a 🐕 to `@оре` does not clear the label. The label never rejects and never changes the stored handle. Product UIs SHOULD warn before a payment to a `confusable` handle and SHOULD show the ASCII twin when one is registered.
 
 Underscore is allowed, including in front, because that is the handle shape people already type. DNS forbids underscore. That difference is another reason the two indexes stay split. `@jon` and `jon.doge` can be held by different people. Neither blocks the other.
 
@@ -427,6 +437,7 @@ An implementation is conformant when:
 
 ## 15. Changelog
 
+- **v1.3 (2026-12-11).** §6 hardens what v1.2 opened, and keeps the doge in it. Rejected: characters that draw nothing (the Hangul fillers and every `Default_Ignorable_Code_Point`), unassigned and private-use code points, and a handle that mixes scripts outside one set (item 7: Latin with Cyrillic or Greek is out, so `@jоn` with a Cyrillic `о` is not a second `@jon`). Latin with Han, Hiragana, Katakana, Bopomofo or Hangul stays in, so `@jo犬n`, `@犬かぼす` and `@김jon` are handles. A ZWJ picture or a subdivision flag must be on the Unicode 18.0 RGI list, so `@👨‍💻` and `@🏴󠁧󠁢󠁷󠁬󠁳󠁿` stay and an invented `@🐕‍🍕` is out. The `confusable` label is defined (item 8) and an emoji, digit or underscore can no longer clear it. Unchanged: every v1.1 handle, including any pair of regional indicators, plain emoji, `a-z0-9_`, and the case rules. Emoji, currency signs, other scripts, `Ð`, and 15 characters stay.
 - **v1.2 (2026-11-25).** §6 admits any letters, mixed in any order, so `@かぼす`, `@Ðoge`, `@犬jon`, `@jo犬n`, and `@jon犬` are handles. `@Ðoge` is not `@doge`. Non-ASCII numbers are not folded onto `0-9`. Currency signs (`@$`, `@₿`, `@₿itcoin`) are characters. A ZWJ sequence, a skin-tone emoji, a keycap, and a subdivision flag each count as one character. `@👨‍💻` is not `@👨`. `@👍🏽` is not `@👍`. `@0⃣` is not `@0`. `@🏴󠁧󠁢󠁷󠁬󠁳󠁿` is not `@🏴`. A combining mark is not a second spelling of a precomposed letter. A lookalike is a different handle, not a rejected one. No v1.1 handle changes its canonical form or its winner.
 - **v1.1 (2026-11-24).** §0 settles the marker: plain `@jon` preferred, JSON `p:"at"` valid, `p:"@"` not a marker. Content type is never consulted. Duplicate JSON keys take the last value. Records reset when the owner changes. A burned handle has no pay-to. Replays MUST rank with the commit-first key and honor bitwork. Added §7.1 (many addresses), `/history`, and `/stats`.
 - **v1 (2026-11-24).** First public text.
