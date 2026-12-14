@@ -1,6 +1,6 @@
 # @ — Dogecoin Handles
 
-**Version:** v1.3 — v1.1 handles unchanged  
+**Version:** v1.4 — v1.1 handles unchanged  
 **Ordering:** commit-first — the DNS §5.7 key, no activation height  
 **Status:** Normative. dogex, doginals.lol, and Wow implement this document; they do not define it. A change may add characters, clarify, or remove only what a later version added. It MUST NOT turn a confirmed v1.1 register into a missed claim, or a missed claim into the winner. v1.2 only admitted handles v1.1 rejected. v1.3 rejects some of those v1.2-only handles (§6 items 6 to 8) and nothing v1.1 accepted. Every v1.1 canonical handle is still that same string.  
 **Last Updated:** 2026-12-11  
@@ -293,6 +293,8 @@ Record fields use DNS §7’s validation, with two substitutions:
 | `site` | Inscription id of on-chain content |
 | `avatar` | Image inscription id or `https://` URL |
 | `content` | Bio, max 280 UTF-8 chars |
+| `banner` | Profile background image: inscription id or `https://` URL, max 128 chars |
+| `featured` | Up to 6 inscription ids shown first on a profile, in order. `[]` clears |
 | `cname` | Another handle |
 | `nostr` | 64 hex or `npub1…` |
 | `lightning` | `user@host` or `lnurl1…` |
@@ -439,6 +441,7 @@ An implementation is conformant when:
 
 ## 15. Changelog
 
+- **v1.4 (2026-12-14).** Records gain `banner` and `featured` (DNS v1.4 §7). Records only: every handle, owner and primary is unchanged.
 - **v1.3 (2026-12-11).** Final. Nothing in §6 is left open: case stays exact (item 1), a handle confirmed by block 6,494,599 keeps its v1.2 judgment (item 9), and the lookalike table is shared with DNS.  §6 hardens what v1.2 opened, and keeps the doge in it. Rejected: characters that draw nothing (the Hangul fillers and every `Default_Ignorable_Code_Point`), unassigned and private-use code points, and a handle that mixes scripts outside one set (item 7: Latin with Cyrillic or Greek is out, so `@jоn` with a Cyrillic `о` is not a second `@jon`). Latin with Han, Hiragana, Katakana, Bopomofo or Hangul stays in, so `@jo犬n`, `@犬かぼす` and `@김jon` are handles. A ZWJ picture or a subdivision flag must be on the Unicode 18.0 RGI list, so `@👨‍💻` and `@🏴󠁧󠁢󠁷󠁬󠁳󠁿` stay and an invented `@🐕‍🍕` is out. The `confusable` label is defined (item 8) and an emoji, digit or underscore can no longer clear it. Unchanged: every v1.1 handle, including any pair of regional indicators, plain emoji, `a-z0-9_`, and the case rules. Emoji, currency signs, other scripts, `Ð`, and 15 characters stay.
 - **v1.2 (2026-11-25).** §6 admits any letters, mixed in any order, so `@かぼす`, `@Ðoge`, `@犬jon`, `@jo犬n`, and `@jon犬` are handles. `@Ðoge` is not `@doge`. Non-ASCII numbers are not folded onto `0-9`. Currency signs (`@$`, `@₿`, `@₿itcoin`) are characters. A ZWJ sequence, a skin-tone emoji, a keycap, and a subdivision flag each count as one character. `@👨‍💻` is not `@👨`. `@👍🏽` is not `@👍`. `@0⃣` is not `@0`. `@🏴󠁧󠁢󠁷󠁬󠁳󠁿` is not `@🏴`. A combining mark is not a second spelling of a precomposed letter. A lookalike is a different handle, not a rejected one. No v1.1 handle changes its canonical form or its winner.
 - **v1.1 (2026-11-24).** §0 settles the marker: plain `@jon` preferred, JSON `p:"at"` valid, `p:"@"` not a marker. Content type is never consulted. Duplicate JSON keys take the last value. Records reset when the owner changes. A burned handle has no pay-to. Replays MUST rank with the commit-first key and honor bitwork. Added §7.1 (many addresses), `/history`, and `/stats`.
