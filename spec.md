@@ -1,9 +1,9 @@
 # @ — Dogecoin Handles
 
-**Version:** v1.4 — v1.1 handles unchanged  
+**Version:** v1.5 — v1.1 handles unchanged  
 **Ordering:** commit-first — the DNS §5.7 key, no activation height  
 **Status:** Normative. dogex, doginals.lol, and Wow implement this document; they do not define it. A change may add characters, clarify, or remove only what a later version added. It MUST NOT turn a confirmed v1.1 register into a missed claim, or a missed claim into the winner. v1.2 only admitted handles v1.1 rejected. v1.3 rejects some of those v1.2-only handles (§6 items 6 to 8) and nothing v1.1 accepted. Every v1.1 canonical handle is still that same string.  
-**Last Updated:** 2026-12-11  
+**Last Updated:** 2026-12-24  
 **Chain:** Dogecoin  
 **Protocol Marker:** plain `@` + localpart (preferred) · JSON `"p": "at"` — and nothing else  
 **Public copy:** <https://github.com/jonheaven/at>
@@ -197,6 +197,8 @@ Record fields MAY sit inside a `config` object. A top-level key wins when both a
 Omitted keys do not clear. `""` clears a scalar. `addresses: []` clears extra pay-tos. `txt: null` clears the TXT map. A TXT value of `""` deletes that key.
 
 A config counts only when the handle already exists and the config inscription’s owner is the holder **after every spend in that same transaction has been applied**. A config that rides with a transfer does not stick to the new owner unless its output pays that owner too.
+
+The holder’s own key MUST also have signed the reveal: DNS §5.8, unchanged. It applies to configs, primaries (§5.4) and the records inside a JSON register (§5.2). An inscription somebody else sends to the holder never changes a record.
 
 **Records belong to a holding, not to the handle.** When the register output moves and the address that can spend it changes (a sale, a gift, a move to another address in the same wallet, or a burn), every record resets to empty, including any records set by a JSON register. A move that pays the same address keeps them. The new holder writes their own config. This keeps a seller’s `address` record from receiving the buyer’s payments.
 
@@ -440,6 +442,8 @@ An implementation is conformant when:
 ---
 
 ## 15. Changelog
+
+- **v1.5 (2026-12-24).** Configs, primaries and the records in a JSON register count only when the holder’s own key signed the reveal (DNS §5.8). A config or JSON register may carry a `map` and be a site of many pages (DNS §7.1). Every handle and owner is unchanged; a primary that the holder did not sign no longer counts.
 
 - **v1.4 (2026-12-14).** Records gain `banner` and `featured` (DNS v1.4 §7). Records only: every handle, owner and primary is unchanged.
 - **v1.3 (2026-12-11).** Final. Nothing in §6 is left open: case stays exact (item 1), a handle confirmed by block 6,494,599 keeps its v1.2 judgment (item 9), and the lookalike table is shared with DNS.  §6 hardens what v1.2 opened, and keeps the doge in it. Rejected: characters that draw nothing (the Hangul fillers and every `Default_Ignorable_Code_Point`), unassigned and private-use code points, and a handle that mixes scripts outside one set (item 7: Latin with Cyrillic or Greek is out, so `@jоn` with a Cyrillic `о` is not a second `@jon`). Latin with Han, Hiragana, Katakana, Bopomofo or Hangul stays in, so `@jo犬n`, `@犬かぼす` and `@김jon` are handles. A ZWJ picture or a subdivision flag must be on the Unicode 18.0 RGI list, so `@👨‍💻` and `@🏴󠁧󠁢󠁷󠁬󠁳󠁿` stay and an invented `@🐕‍🍕` is out. The `confusable` label is defined (item 8) and an emoji, digit or underscore can no longer clear it. Unchanged: every v1.1 handle, including any pair of regional indicators, plain emoji, `a-z0-9_`, and the case rules. Emoji, currency signs, other scripts, `Ð`, and 15 characters stay.
