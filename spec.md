@@ -1,6 +1,6 @@
 # @ — Dogecoin Handles
 
-**Version:** v1.5.1 — v1.1 handles unchanged  
+**Version:** v1.6 — v1.1 handles unchanged  
 **Ordering:** commit-first — the DNS §5.7 key, no activation height  
 **Status:** Normative. dogex, doginals.lol, and Wow implement this document; they do not define it. A change may add characters, clarify, or remove only what a later version added. It MUST NOT turn a confirmed v1.1 register into a missed claim, or a missed claim into the winner. v1.2 only admitted handles v1.1 rejected. v1.3 rejects some of those v1.2-only handles (§6 items 6 to 8) and nothing v1.1 accepted. Every v1.1 canonical handle is still that same string.  
 **Last Updated:** 2026-12-24  
@@ -297,7 +297,7 @@ Record fields use DNS §7’s validation, with two substitutions:
 | `content` | Bio, max 280 UTF-8 chars |
 | `banner` | Profile background image: inscription id or `https://` URL, max 128 chars |
 | `featured` | Up to 6 inscription ids shown first on a profile, in order. `[]` clears |
-| `cname` | Another handle |
+| `cname` | Another handle, whose site this one shows when it has none of its own. What a handle opens is DNS §7.3, unchanged. Never followed for payments |
 | `nostr` | 64 hex or `npub1…` |
 | `lightning` | `user@host` or `lnurl1…` |
 | `addresses` | Up to 8 extra pay-tos |
@@ -442,6 +442,8 @@ An implementation is conformant when:
 ---
 
 ## 15. Changelog
+
+- **v1.6 (2026-12-24).** §7: what a handle opens is DNS v1.6 §7.3, which gives `cname` a defined meaning. Handles, owners and records are unchanged.
 
 - **v1.5.1 (2026-12-24).** Clarifies §5: a body finished by a later transaction does not count, the same as DNS v1.5.1 §5.0. “One push-only reveal” already said so; now it says what an indexer does. Another tool can add its own keys or a site to a handle as DNS §7.2 describes, with `"p":"at"`.
 
