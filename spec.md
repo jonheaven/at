@@ -1,6 +1,6 @@
 # @ — Dogecoin Handles
 
-**Version:** v1.6 — v1.1 handles unchanged  
+**Version:** v1.7 — v1.1 handles unchanged  
 **Ordering:** commit-first — the DNS §5.7 key, no activation height  
 **Status:** Normative. dogex, doginals.lol, and Wow implement this document; they do not define it. A change may add characters, clarify, or remove only what a later version added. It MUST NOT turn a confirmed v1.1 register into a missed claim, or a missed claim into the winner. v1.2 only admitted handles v1.1 rejected. v1.3 rejects some of those v1.2-only handles (§6 items 6 to 8) and nothing v1.1 accepted. Every v1.1 canonical handle is still that same string.  
 **Last Updated:** 2026-12-24  
@@ -172,7 +172,7 @@ Required: `p` = `"at"`, `op` = `"register"` or `"reg"`, `name` a handle under §
 
 `p` MUST be a JSON string equal to `at` under ASCII case folding. Any other value, a non-string, or a missing `p` is not this protocol, even if `name` looks like `@jon`. In particular `"p":"@"` is not a marker (§0).
 
-A key that appears twice takes its last value, the way `JSON.parse`, `serde_json`, and Python `json` already behave. `{"p":"dns","p":"at",…}` is an @ body. Indexers MUST NOT reject a body for duplicate keys.
+A key that appears twice takes its last value, the way `JSON.parse`, `serde_json`, and Python `json` already behave. `{"p":"dns","p":"at",…}` is an @ body. Indexers MUST NOT reject a body for duplicate keys. Aliases have the order of DNS §5.2.
 
 Wallets SHOULD mint the plain body (§5.1). The JSON register is for a minter who wants records in the same inscription. It ranks exactly like the plain body.
 
@@ -290,7 +290,7 @@ Record fields use DNS §7’s validation, with two substitutions:
 
 | Field | Meaning |
 | --- | --- |
-| `address` | Pay-to. Not the owner, and not the primary. |
+| `address` | Pay-to. Not the owner, and not the primary. A mainnet address with a correct checksum; a mistyped one is ignored (DNS §7) |
 | `url` | Starts with `http://` or `https://`, max 512 chars. Without one the value is ignored, not repaired (DNS §7) |
 | `site` | Inscription id of on-chain content |
 | `avatar` | Image inscription id or `https://` URL |
@@ -421,7 +421,7 @@ That JSON registers `@jon`. It does not register `jon.doge`.
 Not a mint:
 
 ```text
-AT1|reg|@jon|D8mZsgKwmSQWYRPEMCcm8KzNFj1JVF5UpA
+AT1|reg|@jon|D6jAsjkrEUmi6YPZF29D4vHouqNvThX6Dn
 ```
 
 ---
@@ -442,6 +442,8 @@ An implementation is conformant when:
 ---
 
 ## 15. Changelog
+
+- **v1.7 (2026-12-25).** Records follow DNS v1.8. `address` and `addresses` need a correct checksum, so a mistyped pay-to is ignored instead of taking payments nobody can spend. The order of aliases is written down. The example address here was itself mistyped, and is fixed. Handles, owners and primaries are unchanged. Handles need no look key: §6 strips variation selectors and rejects combining marks.
 
 - **v1.6 (2026-12-24).** §7: what a handle opens is DNS v1.6 §7.3, which gives `cname` a defined meaning. Handles, owners and records are unchanged.
 

@@ -15,7 +15,7 @@ That is the whole inscription. One optional trailing newline is accepted. A seco
 The envelope is the DNS carrier: P2SH commit, then a push-only reveal, `ord` pushes in `vin[0].scriptSig`. Same steps as [DNS](https://github.com/jonheaven/dns) (spec §5.0). Do not invent a second envelope. Do not put the handle in an OP_RETURN.
 
 ```text
-AT1|reg|@jon|D8mZsgKwmSQWYRPEMCcm8KzNFj1JVF5UpA
+AT1|reg|@jon|D6jAsjkrEUmi6YPZF29D4vHouqNvThX6Dn
 ```
 
 That nulldata string is not a handle. Same failure mode as `DNS1|reg|…`.

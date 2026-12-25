@@ -188,7 +188,7 @@
     {
       "id": "opreturn-pipe",
       "ok": false,
-      "body": "AT1|reg|@jon|D8mZsgKwmSQWYRPEMCcm8KzNFj1JVF5UpA"
+      "body": "AT1|reg|@jon|D6jAsjkrEUmi6YPZF29D4vHouqNvThX6Dn"
     },
     {
       "id": "transfer-op",
@@ -275,7 +275,7 @@
       "id": "json-config-is-not-a-register",
       "ok": true,
       "op": "config",
-      "body": "{\"p\":\"at\",\"op\":\"config\",\"name\":\"@jon\",\"address\":\"D8mZsgKwmSQWYRPEMCcm8KzNFj1JVF5UpA\"}",
+      "body": "{\"p\":\"at\",\"op\":\"config\",\"name\":\"@jon\",\"address\":\"D6jAsjkrEUmi6YPZF29D4vHouqNvThX6Dn\"}",
       "handle": "@jon"
     },
     {
