@@ -4,7 +4,7 @@
 
 | | |
 | ---: | --- |
-| **Version** | v1 |
+| **Version** | v1.5.1 (see the changelog at the end of [spec.md](spec.md)) |
 | **Class** | Transferable handle object |
 | **Payload** | Doginals inscription: plain `@jon` or JSON `"p": "at"` |
 | **User-facing name** | @ handles · `@jon` |

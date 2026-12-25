@@ -1,6 +1,6 @@
 # @ — Dogecoin Handles
 
-**Version:** v1.5 — v1.1 handles unchanged  
+**Version:** v1.5.1 — v1.1 handles unchanged  
 **Ordering:** commit-first — the DNS §5.7 key, no activation height  
 **Status:** Normative. dogex, doginals.lol, and Wow implement this document; they do not define it. A change may add characters, clarify, or remove only what a later version added. It MUST NOT turn a confirmed v1.1 register into a missed claim, or a missed claim into the winner. v1.2 only admitted handles v1.1 rejected. v1.3 rejects some of those v1.2-only handles (§6 items 6 to 8) and nothing v1.1 accepted. Every v1.1 canonical handle is still that same string.  
 **Last Updated:** 2026-12-24  
@@ -107,7 +107,7 @@ Each inscription in a reveal is judged on its own, in inscription-index order (`
 
 The first Doginal is above block 4,600,000. An indexer MAY start scanning there. That floor is not an activation height. It skips nothing that could be a handle.
 
-The carrier is DNS §5.0, unchanged: P2SH commit, then one push-only reveal, envelope pushes in `vin[0].scriptSig`, inscription id `<reveal-txid>i0`. One reveal, one handle. The reference output value is 100000 koinu. Wallets SHOULD use the committed redeem so a relayer cannot swap the body. Broadcast commit, then reveal, through command.dog to Dogecoin Core. A public-relay txid that Core never returns is not a mint.
+The carrier is DNS §5.0, unchanged: P2SH commit, then one push-only reveal, envelope pushes in `vin[0].scriptSig`, inscription id `<reveal-txid>i0`. One reveal, one handle. As in DNS, the whole body MUST be in that one transaction: indexers MUST ignore a register, config or primary that a later transaction finishes. The reference output value is 100000 koinu. Wallets SHOULD use the committed redeem so a relayer cannot swap the body. Broadcast commit, then reveal, through command.dog to Dogecoin Core. A public-relay txid that Core never returns is not a mint.
 
 Worked plain-text registration of `@jon` (envelope pushes only):
 
@@ -442,6 +442,8 @@ An implementation is conformant when:
 ---
 
 ## 15. Changelog
+
+- **v1.5.1 (2026-12-24).** Clarifies §5: a body finished by a later transaction does not count, the same as DNS v1.5.1 §5.0. “One push-only reveal” already said so; now it says what an indexer does. Another tool can add its own keys or a site to a handle as DNS §7.2 describes, with `"p":"at"`.
 
 - **v1.5 (2026-12-24).** Configs, primaries and the records in a JSON register count only when the holder’s own key signed the reveal (DNS §5.8). A config or JSON register may carry a `map` and be a site of many pages (DNS §7.1). Every handle and owner is unchanged; a primary that the holder did not sign no longer counts.
 
