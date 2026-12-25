@@ -61,7 +61,7 @@ No address is assigned a handle by this document. There is no reserved list and 
 
 ## 2. Status and Scope
 
-- **Status:** v1.3, normative (v1.1 handles unchanged — see the header)
+- **Status:** v1.6, normative (v1.1 handles unchanged — see the header)
 - **In scope:** Handle grammar, exact plain-text register, JSON register / config / primary, FCFS, transfer-by-output, indexer API, wallet resolution against Ð𝕏
 - **Out of scope:** ICANN, trademark, yearly rent, proving you control an X or Nostr account, OP_RETURN handles, a new marketplace wire
 - **Compatibility:** DNS, Ð𝕏, and ÐN05 keep their bytes unchanged. An indexer that implements this spec MUST NOT write those protocols’ rows from an `@` body, and MUST NOT write an @ row from their bodies.
@@ -162,7 +162,7 @@ The strict body is deliberate. DNS may ignore trailing tokens because `something
   "site": "<inscription_id>",
   "avatar": "<inscription_id>",
   "content": "hello from chain",
-  "cname": "@jon"
+  "cname": "@jonsite"
 }
 ```
 
@@ -395,7 +395,7 @@ A marketplace lists the register inscription the way it lists any Doginal. It MU
 - A classic reveal can be copied out of the mempool. Use a committed reveal and let the commit confirm (§5.6).
 - The classic redeem lets a relayer swap pushes. The committed redeem does not.
 - Whoever can spend the output owns the handle.
-- `url` can phish. A gateway that redirects MUST show the destination first.
+- `url` can phish. A gateway MUST show the destination and let the visitor continue (DNS §7.3).
 - This spec does not check X, so a squatter can hold `@jon` while someone else has the X account. Wallets MUST NOT merge those two facts into one checkmark.
 
 ---
