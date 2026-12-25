@@ -291,7 +291,7 @@ Record fields use DNS §7’s validation, with two substitutions:
 | Field | Meaning |
 | --- | --- |
 | `address` | Pay-to. Not the owner, and not the primary. |
-| `url` | `http://` or `https://`, max 512 chars |
+| `url` | Starts with `http://` or `https://`, max 512 chars. Without one the value is ignored, not repaired (DNS §7) |
 | `site` | Inscription id of on-chain content |
 | `avatar` | Image inscription id or `https://` URL |
 | `content` | Bio, max 280 UTF-8 chars |
