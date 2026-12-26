@@ -1,9 +1,9 @@
 # @ — Dogecoin Handles
 
-**Version:** v1.7 — v1.1 handles unchanged  
+**Version:** v1.8 — v1.1 handles unchanged  
 **Ordering:** commit-first — the DNS §5.7 key, no activation height  
 **Status:** Normative. dogex, doginals.lol, and Wow implement this document; they do not define it. A change may add characters, clarify, or remove only what a later version added. It MUST NOT turn a confirmed v1.1 register into a missed claim, or a missed claim into the winner. v1.2 only admitted handles v1.1 rejected. v1.3 rejects some of those v1.2-only handles (§6 items 6 to 8) and nothing v1.1 accepted. Every v1.1 canonical handle is still that same string.  
-**Last Updated:** 2026-12-24  
+**Last Updated:** 2026-12-25  
 **Chain:** Dogecoin  
 **Protocol Marker:** plain `@` + localpart (preferred) · JSON `"p": "at"` — and nothing else  
 **Public copy:** <https://github.com/jonheaven/at>
@@ -61,7 +61,7 @@ No address is assigned a handle by this document. There is no reserved list and 
 
 ## 2. Status and Scope
 
-- **Status:** v1.6, normative (v1.1 handles unchanged — see the header)
+- **Status:** v1.8, normative (v1.1 handles unchanged — see the header)
 - **In scope:** Handle grammar, exact plain-text register, JSON register / config / primary, FCFS, transfer-by-output, indexer API, wallet resolution against Ð𝕏
 - **Out of scope:** ICANN, trademark, yearly rent, proving you control an X or Nostr account, OP_RETURN handles, a new marketplace wire
 - **Compatibility:** DNS, Ð𝕏, and ÐN05 keep their bytes unchanged. An indexer that implements this spec MUST NOT write those protocols’ rows from an `@` body, and MUST NOT write an @ row from their bodies.
@@ -103,11 +103,11 @@ No address is assigned a handle by this document. There is no reserved list and 
 
 A handle exists only as the **body of an `ord` inscription**. Indexers MUST NOT consult the content type. Classification uses the body bytes only: a body that is the JSON object below counts even when the type is `text/plain`, and a body that is exactly `@jon` counts whatever the type says, or when there is no type at all. Wallets SHOULD write `text/plain` for the plain mint and `application/json` for JSON.
 
-Each inscription in a reveal is judged on its own, in inscription-index order (`i0`, `i1`, …). Wallets SHOULD write one handle per reveal.
+One transaction can hold one `@` inscription, in the one place DNS §5.0 (“What an indexer looks at”) describes: whole, in `vin[0].scriptSig`, made of short pushes only, opened by `ord`. A `dog` marker, a witness, another input or a later transaction is not looked at. Its id is `<reveal-txid>i0`.
 
 The first Doginal is above block 4,600,000. An indexer MAY start scanning there. That floor is not an activation height. It skips nothing that could be a handle.
 
-The carrier is DNS §5.0, unchanged: P2SH commit, then one push-only reveal, envelope pushes in `vin[0].scriptSig`, inscription id `<reveal-txid>i0`. One reveal, one handle. As in DNS, the whole body MUST be in that one transaction: indexers MUST ignore a register, config or primary that a later transaction finishes. The reference output value is 100000 koinu. Wallets SHOULD use the committed redeem so a relayer cannot swap the body. Broadcast commit, then reveal, through command.dog to Dogecoin Core. A public-relay txid that Core never returns is not a mint.
+The carrier is DNS §5.0, unchanged: P2SH commit, then one push-only reveal, envelope pushes in `vin[0].scriptSig`, inscription id `<reveal-txid>i0`. One reveal, one handle. As in DNS, the whole body MUST be in that one transaction: indexers MUST ignore a register, config or primary that a later transaction finishes. The reference output value is 100000 koinu. Wallets MUST use the committed redeem for anything that writes records, and SHOULD use it for every handle, so a relayer cannot swap the body (DNS §5.8). Broadcast commit, then reveal, through command.dog to Dogecoin Core. A public-relay txid that Core never returns is not a mint.
 
 Worked plain-text registration of `@jon` (envelope pushes only):
 
@@ -168,7 +168,7 @@ The strict body is deliberate. DNS may ignore trailing tokens because `something
 
 Required: `p` = `"at"`, `op` = `"register"` or `"reg"`, `name` a handle under §6. `name` MAY omit the leading `@` (`"jon"`). The stored handle still has it. All record fields are optional. Omit `address` unless the minter is setting a pay-to that can differ from the holder.
 
-`rev` is an alias of `address`. `relay` is an alias of `site`. `website` is an alias of `url`. `insc` / `html` are aliases of `site`. A trailing comma before `}` is accepted.
+`rev` is an alias of `address`. `relay` is an alias of `site`. `website` is an alias of `url`. `insc` / `html` are aliases of `site`. Trailing commas, limits, `p` and `op` are read as DNS §5.2 says. An `op` that is not text makes the body nothing.
 
 `p` MUST be a JSON string equal to `at` under ASCII case folding. Any other value, a non-string, or a missing `p` is not this protocol, even if `name` looks like `@jon`. In particular `"p":"@"` is not a marker (§0).
 
@@ -192,13 +192,13 @@ A JSON register MAY carry `"bitworkc"` and `"bitworkr"` with the same meaning as
 
 `op` MAY be `"update"` or `"upd"`. The config inscription is not the handle and does not transfer it.
 
-Record fields MAY sit inside a `config` object. A top-level key wins when both are present. A body with `p:"at"`, a valid `name`, and record fields but no `op` is a config, not a second registration.
+Record fields MAY sit inside a `config` object. A top-level key wins when both are present. A body with `p:"at"`, a valid `name`, and no `op` is a config when it writes at least one valid record, and nothing when it does not. It is never a registration.
 
 Omitted keys do not clear. `""` clears a scalar. `addresses: []` clears extra pay-tos. `txt: null` clears the TXT map. A TXT value of `""` deletes that key.
 
 A config counts only when the handle already exists and the config inscription’s owner is the holder **after every spend in that same transaction has been applied**. A config that rides with a transfer does not stick to the new owner unless its output pays that owner too.
 
-The holder’s own key MUST also have signed the reveal: DNS §5.8, unchanged. It applies to configs, primaries (§5.4) and the records inside a JSON register (§5.2). An inscription somebody else sends to the holder never changes a record.
+The holder’s own key MUST also have signed the reveal: DNS §5.8, unchanged, with its block: **from block 6,550,000 records need the committed lock**. It applies to configs, primaries (§5.4) and the records inside a JSON register (§5.2). An inscription somebody else sends to the holder never changes a record.
 
 **Records belong to a holding, not to the handle.** When the register output moves and the address that can spend it changes (a sale, a gift, a move to another address in the same wallet, or a burn), every record resets to empty, including any records set by a JSON register. A move that pays the same address keeps them. The new holder writes their own config. This keeps a seller’s `address` record from receiving the buyer’s payments.
 
@@ -208,19 +208,19 @@ The holder’s own key MUST also have signed the reveal: DNS §5.8, unchanged. I
 { "p": "at", "op": "primary", "name": "@jon" }
 ```
 
-It counts only when `name` is already registered, the inscription owner is the current holder, and it is the latest such inscription from that holder. `{"p":"at","op":"primary","name":""}` clears it. Sending the handle away clears it for the previous holder. The new holder does not inherit it.
+It counts only when `name` is already registered, the inscription owner is the current holder, and it is the latest such inscription from that holder. `{"p":"at","op":"primary","name":""}` clears it, and nothing else does: with a missing name, or any that is not a handle, the body is ignored. Sending the handle away clears it for the previous holder. The new holder does not inherit it, and it does not come back when the handle does.
 
 One address has at most one @ primary. That slot is not the DNS primary. An address may wear `@jon` and `jon.doge` at the same time.
 
 ### 5.5 Transfer
 
-There is no transfer opcode. Spend the register output. The new owner is whoever can spend it now.
+There is no transfer opcode. Spend the register output. Where the handle goes, and who owns it there, is DNS §5.4: first in, first out, with the values of the coins in front of it. An indexer that cannot tell where it went answers with no owner, never with the seller.
 
 ### 5.6 Priority
 
 Registers rank by the DNS §5.7 priority key, with the same window `W = 30`. Lower key wins. A committed reveal whose commit confirmed at most 30 blocks earlier ranks by `(commit_height, commit_tx_index, commit_vout)`. Every other register ranks by `(reveal_height, reveal_tx_index, 0)`.
 
-A free handle is taken by the first register. A taken handle is displaced only while the existing row is still pending (tip has not passed `existing_key_height + W`) and the new key is lower. A final row is never displaced. Later valid registers are missed claims.
+A free handle is taken by the first register. A taken handle is displaced only while the existing row is still pending (tip has not passed `existing_key_height + W`) and the new key is lower. A final row is never displaced. Later valid registers are missed claims. A pending handle can be sold and still be lost, so marketplaces and wallets SHOULD NOT list, buy or pay one until it is final (DNS §5.7).
 
 Configs and primaries use block order: lower height, then lower transaction index, then lower inscription index. They do not use the commit-first key.
 
@@ -294,7 +294,7 @@ Record fields use DNS §7’s validation, with two substitutions:
 | `url` | Starts with `http://` or `https://`, max 512 chars. Without one the value is ignored, not repaired (DNS §7) |
 | `site` | Inscription id of on-chain content |
 | `avatar` | Image inscription id or `https://` URL |
-| `content` | Bio, max 280 UTF-8 chars |
+| `content` | Bio, max 280 characters, not bytes |
 | `banner` | Profile background image: inscription id or `https://` URL, max 128 chars |
 | `featured` | Up to 6 inscription ids shown first on a profile, in order. `[]` clears |
 | `cname` | Another handle, whose site this one shows when it has none of its own. What a handle opens is DNS §7.3, unchanged. Never followed for payments |
@@ -393,7 +393,7 @@ A marketplace lists the register inscription the way it lists any Doginal. It MU
 
 - FCFS is economic. There is no UDRP and no staff undo.
 - A classic reveal can be copied out of the mempool. Use a committed reveal and let the commit confirm (§5.6).
-- The classic redeem lets a relayer swap pushes. The committed redeem does not.
+- The classic redeem lets a relayer swap pushes. The committed redeem does not, and from block 6,550,000 records need it (§5.3).
 - Whoever can spend the output owns the handle.
 - `url` can phish. A gateway MUST show the destination and let the visitor continue (DNS §7.3).
 - This spec does not check X, so a squatter can hold `@jon` while someone else has the X account. Wallets MUST NOT merge those two facts into one checkmark.
@@ -442,6 +442,8 @@ An implementation is conformant when:
 ---
 
 ## 15. Changelog
+
+- **v1.8 (2026-12-25).** Follows DNS v1.9 in what the two share. From block **6,550,000** records need the committed lock, because the older one lets anybody who passes a config on change the pay-to in it. One place in a transaction can hold a handle. How a handle moves, when it is safe to sell, and how a body is read are DNS §5.4, §5.7 and §5.2. The rules for handles in §6 are unchanged, and the content type is still not looked at.
 
 - **v1.7 (2026-12-25).** Records follow DNS v1.8. `address` and `addresses` need a correct checksum, so a mistyped pay-to is ignored instead of taking payments nobody can spend. The order of aliases is written down. The example address here was itself mistyped, and is fixed. Handles, owners and primaries are unchanged. Handles need no look key: §6 strips variation selectors and rejects combining marks.
 

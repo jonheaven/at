@@ -45,7 +45,7 @@ The recipient string `@jon` means this handle: the holder’s `address` record i
 Keep a separate column family from `dns_namespace` and from the Ð𝕏 bind index.
 
 1. Parse inscription bodies with the rules in spec §5–§6.
-2. Rank registers with the DNS §5.7 priority key (`W = 30`) everywhere — the tip indexer and the `at-handles` replay lane alike. The lane keeps the last 30 blocks of P2SH outputs so a committed reveal ranks by its commit, and it voids a JSON register whose `bitworkc`/`bitworkr` claim fails. Ranking a replay by reveal height alone disagrees with a live indexer (spec §5.6).
+2. Read, move and check exactly as DNS v1.9 does: §5.0 for where the inscription is, §5.4 for where a handle goes, §5.8 for who may write records (the committed lock from block 6,550,000). Its `reference/replay.mjs` and `vectors/chain.json` are a small index and real transactions to test yours against. Rank registers with the DNS §5.7 priority key (`W = 30`) everywhere — the tip indexer and the `at-handles` replay lane alike. The lane keeps the last 30 blocks of P2SH outputs so a committed reveal ranks by its commit, and it voids a JSON register whose `bitworkc`/`bitworkr` claim fails. Ranking a replay by reveal height alone disagrees with a live indexer (spec §5.6).
 3. Owner is the current holder of the register inscription output. No `transfer` opcode.
 4. Apply config and primary only after spends in that transaction, and only from the holder. Same timing as DNS.
 4b. When the register output moves to a different owner, reset every record. A move to the same address keeps them (spec §5.3).
