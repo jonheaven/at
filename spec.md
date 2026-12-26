@@ -443,6 +443,8 @@ An implementation is conformant when:
 
 ## 15. Changelog
 
+- **2026-12-26, no rule change.** The records rules shared with DNS owe a good deal to others, above all Sats Names and the ARCADE team: a site of many pages, and counting it only when the holder made it. DNS §17 says which part came from where.
+
 - **v1.8 (2026-12-25).** Follows DNS v1.9 in what the two share. From block **6,550,000** records need the committed lock, because the older one lets anybody who passes a config on change the pay-to in it. One place in a transaction can hold a handle. How a handle moves, when it is safe to sell, and how a body is read are DNS §5.4, §5.7 and §5.2. The rules for handles in §6 are unchanged, and the content type is still not looked at.
 
 - **v1.7 (2026-12-25).** Records follow DNS v1.8. `address` and `addresses` need a correct checksum, so a mistyped pay-to is ignored instead of taking payments nobody can spend. The order of aliases is written down. The example address here was itself mistyped, and is fixed. Handles, owners and primaries are unchanged. Handles need no look key: §6 strips variation selectors and rejects combining marks.
